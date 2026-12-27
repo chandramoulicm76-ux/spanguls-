@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angle Sports – Learn Geometry Through Sports</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    header h1 { font-size: 1.4rem; font-weight: 700; }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .student-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .student-pill button {
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 999px;
+    }
+    .student-pill button:hover { background: rgba(255, 255, 255, 0.4); }
+    .role-switch { display: flex; gap: 0.5rem; }
+    .role-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .role-btn.active { background: white; color: #1e40af; font-weight: 600; }
+    main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+    h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--primary); }
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-wrapper {
+      max-width: 480px;
+      margin: 2rem auto;
+    }
+    .login-card {
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+    }
+    .login-card h2 {
+      text-align: center;
+      color: #1e40af;
+      margin-bottom: 0.25rem;
+    }
+    .login-card .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .login-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+    .quick-login {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .quick-login-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .quick-login-btns button {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.7rem;
+    }
+    .quick-login-btns button:hover { background: #dbeafe; }
+
+    /* Videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .video-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+    .video-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+    .video-card img { width: 100%; height: 140px; object-fit: cover; background: #cbd5e1; display: block; }
+    .video-card .info { padding: 0.75rem; }
+    .video-card .info strong { display: block; font-size: 0.95rem; }
+    .video-card .info span { font-size: 0.8rem; color: var(--muted); }
+    .lesson-status {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: var(--success);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    /* Player */
+    .player-wrapper {
+      position: relative;
+      background: #0f172a;
+      border-radius: var(--radius);
+      overflow: hidden;
+      max-width: 720px;
+      margin: 0 auto 1rem;
+    }
+    #video, #overlay {
+      display: block;
+      width: 100%;
+      max-height: 405px;
+    }
+    #overlay {
+      position: absolute;
+      top: 0; left: 0;
+      cursor: crosshair;
+      pointer-events: none;
+    }
+    #overlay.active { pointer-events: auto; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    button, .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button:hover, .btn:hover { background: var(--primary-dark); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary { background: #64748b; }
+    button.secondary:hover { background: #475569; }
+    button.success { background: var(--success); }
+    button.success:hover { background: #15803d; }
+    button.warning { background: var(--warning); }
+    button.warning:hover { background: #b45309; }
+    button.danger { background: var(--danger); }
+    button.danger:hover { background: #b91c1c; }
+    .full-width { width: 100%; }
+
+    .angle-display {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.75rem 0;
+      min-height: 2.2rem;
+    }
+    .steps {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1rem;
+    }
+    .steps ol { padding-left: 1.25rem; }
+    .steps li { margin-bottom: 0.35rem; }
+    .quiz-box { margin-top: 1rem; border: 1px solid var(--border); box-shadow: none; }
+    .quiz-box label { display: block; margin: 0.4rem 0; cursor: pointer; }
+
+    /* Progress & Badges */
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.4s;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .stat-box .label { font-size: 0.8rem; color: var(--muted); }
+    .stat-box .value { font-size: 1.35rem; font-weight: 700; color: var(--text); margin-top: 0.2rem; }
+    .badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: var(--warning-bg);
+      color: #92400e;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .badge.earned { background: var(--success-bg); color: #166534; }
+
+    /* Tests */
+    .test-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .test-summary-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      background: #f8fafc;
+    }
+    .test-summary-card .score-line {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+      color: #1e40af;
+    }
+    .test-question {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      background: #fff;
+    }
+    .test-question.correct {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+    .test-question.wrong {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+    .test-question p.q-text {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .test-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: 6px;
+      margin: 0.25rem 0;
+      cursor: pointer;
+    }
+    .test-option:hover { background: #f1f5f9; }
+    .test-option.is-correct { background: var(--success-bg); font-weight: 600; color: #166534; }
+    .test-option.is-wrong { background: var(--danger-bg); color: #991b1b; }
+    .test-result-banner {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1rem;
+    }
+    .test-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Tables & Tabs */
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 0.65rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; }
+    .gain-pos { color: var(--success); font-weight: 700; }
+    .gain-neg { color: var(--danger); font-weight: 700; }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+    .tag.live { background: #dbeafe; color: #1e40af; }
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .nav-tabs button {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .nav-tabs button.active {
+      background: var(--primary);
+      color: white;
+    }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .welcome-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.15rem; }
+      .player-wrapper { max-width: 100%; }
+      .login-wrapper { margin: 1rem auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏀 Angle Sports – Learn Angles Through Sports</h1>
+    <div class="header-right">
+      <div class="student-pill hidden" id="studentHeaderPill">
+        <span id="studentHeaderName">Student</span>
+        <button type="button" onclick="logoutStudent()">Logout</button>
+      </div>
+      <div class="role-switch">
+        <button class="role-btn active" id="btnStudent" onclick="setRole('student')">Student</button>
+        <button class="role-btn" id="btnTeacher" onclick="setRole('teacher')">Teacher</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- STUDENT LOGIN -->
+    <div id="studentLoginView" class="login-wrapper">
+      <div class="card login-card">
+        <h2>Student Login</h2>
+        <p class="subtitle">Sign in to access your Angle Sports dashboard, lessons, and Pre / Post Tests.</p>
+
+        <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+          <div class="form-group">
+            <label for="loginName">Student Name</label>
+            <input type="text" id="loginName" placeholder="e.g. Ananya R." required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="loginRoll">Roll No. / Student ID</label>
+            <input type="text" id="loginRoll" placeholder="e.g. 7A-12" required />
+          </div>
+          <div class="form-group">
+            <label for="loginGroup">Study Group</label>
+            <select id="loginGroup">
+              <option value="A">Group A – Sports Video</option>
+              <option value="B">Group B – Textbook</option>
+            </select>
+          </div>
+          <p class="login-error hidden" id="loginError"></p>
+          <button type="submit" class="full-width">Enter Student Dashboard</button>
+        </form>
+
+        <div class="quick-login">
+          <p class="note" style="margin-top:0;">Quick demo sign-in:</p>
+          <div class="quick-login-btns">
+            <button type="button" onclick="quickStudentLogin('Aisha K.', '7A-01', 'A')">Aisha K. (7A-01)</button>
+            <button type="button" onclick="quickStudentLogin('Rahul M.', '7A-02', 'A')">Rahul M. (7A-02)</button>
+            <button type="button" onclick="quickStudentLogin('New Student', '7A-99', 'A')">New Student (7A-99)</button>
+          </div>
+        </div>
+        <p class="note" style="text-align:center;margin-top:1rem;">Returning students with the same Roll No. keep their saved progress and test scores.</p>
+      </div>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+    <div id="studentView" class="hidden">
+      <div class="welcome-strip">
+        <div>
+          <strong id="welcomeText">Welcome!</strong>
+          <span class="note" id="welcomeMeta" style="margin-left:0.5rem;"></span>
+        </div>
+        <button class="secondary" style="padding:0.35rem 0.8rem;font-size:0.82rem;" onclick="logoutStudent()">Switch Student</button>
+      </div>
+
+      <div class="nav-tabs">
+        <button data-tab="library" class="active" onclick="showStudentTab('library')">Video Library</button>
+        <button data-tab="lesson" onclick="showStudentTab('lesson')">Current Lesson</button>
+        <button data-tab="progress" onclick="showStudentTab('progress')">My Progress</button>
+        <button data-tab="tests" onclick="showStudentTab('tests')">Pre / Post Test</button>
+      </div>
+
+      <!-- Library -->
+      <section id="tab-library" class="card">
+        <h2>Sports Video Library</h2>
+        <p class="note">Click a video to start the guided lesson. (These are free stock clips – replace with your AI-generated ones later.)</p>
+        <div class="video-grid" style="margin-top:1rem;">
+          <div class="video-card" onclick="startLesson(0)">
+            <span class="lesson-status hidden" id="lessonStatus0">Done</span>
+            <img src="https://assets.mixkit.co/videos/2278/2278-thumb-360-0.jpg" alt="Basketball free throw style shot" />
+            <div class="info">
+              <strong>Basketball – Free Throw Shot</strong>
+              <span>Measure elbow &amp; release angle</span>
+            </div>
+          </div>
+          <div class="video-card" onclick="startLesson(1)">
+            <span class="lesson-status hidden" id="lessonStatus1">Done</span>
+            <img src="https://assets.mixkit.co/videos/2267/2267-thumb-360-0.jpg" alt="Football kick" />
+            <div class="info">
+              <strong>Football – Kick</strong>
+              <span>Measure leg swing angle</span>
+            </div>
+          </div>
+          <div class="video-card" onclick="startLesson(2)">
+            <span class="lesson-status hidden" id="lessonStatus2">Done</span>
+            <img src="https://images.pexels.com/videos/36062879/pexels-photo-36062879.jpeg" alt="Formula 1 car taking a corner on a race track" />
+            <div class="info">
+              <strong>F1 – Car Taking a Corner</strong>
+              <span>Measure apex turn &amp; racing line angle</span>
+            </div>
+          </div>
+          <div class="video-card" onclick="startLesson(3)">
+            <span class="lesson-status hidden" id="lessonStatus3">Done</span>
+            <img src="https://images.pexels.com/videos/4927241/athlete-close-up-leisure-lifestyle-4927241.jpeg" alt="Close-up side view of surfing" />
+            <div class="info">
+              <strong>Surfing – Close-Up Side View</strong>
+              <span>Measure knee &amp; stance lean angle</span>
+            </div>
+          </div>
+          <div class="video-card" onclick="startLesson(4)">
+            <span class="lesson-status hidden" id="lessonStatus4">Done</span>
+            <img src="https://images.pexels.com/videos/4902773/20-25----4902773.jpeg" alt="Tennis player serving" />
+            <div class="info">
+              <strong>Tennis – Serve</strong>
+              <span>Measure elbow &amp; racket angle</span>
+            </div>
+          </div>
+          <div class="video-card" onclick="startLesson(5)">
+            <span class="lesson-status hidden" id="lessonStatus5">Done</span>
+            <img src="https://images.pexels.com/videos/8053647/pexels-photo-8053647.jpeg" alt="Badminton player on court" />
+            <div class="info">
+              <strong>Badminton – Match Rally</strong>
+              <span>Measure racket swing elevation angle</span>
+            </div>
+          </div>
+          <div class="video-card" onclick="startLesson(6)">
+            <span class="lesson-status hidden" id="lessonStatus6">Done</span>
+            <img src="https://images.pexels.com/videos/40610842/australian-women-s-cricket-cricket-australia-cricket-batting-practice-cricket-bowling-practice-40610842.jpeg" alt="Cricket match action" />
+            <div class="info">
+              <strong>Cricket – Bowling &amp; Batting</strong>
+              <span>Measure bowling arm angle at release</span>
+            </div>
+          </div>
+          <div class="video-card" onclick="startLesson(7)">
+            <span class="lesson-status hidden" id="lessonStatus7">Done</span>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/EVD-bala-008.ogv/250px-EVD-bala-008.ogv.jpg?_=20131109221113" alt="Shot put throw" />
+            <div class="info">
+              <strong>Shot Put – Throw</strong>
+              <span>Measure optimal launch angle</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lesson -->
+      <section id="tab-lesson" class="card hidden">
+        <h2 id="lessonTitle">Lesson</h2>
+        <div class="steps" id="lessonSteps">
+          <h3>How to measure the angle</h3>
+          <ol>
+            <li>Play the video and pause at the key moment (or use the frame buttons).</li>
+            <li>Click the “Start Measuring” button.</li>
+            <li>Click three points on the video: Point A → Vertex (joint) → Point B.</li>
+            <li>The angle will appear automatically.</li>
+            <li>Try to get close to the target angle shown below.</li>
+          </ol>
+        </div>
+
+        <div class="player-wrapper">
+          <video id="video" crossorigin="anonymous" playsinline preload="metadata">
+            Your browser does not support the video tag.
+          </video>
+          <canvas id="overlay"></canvas>
+        </div>
+
+        <div class="controls">
+          <button onclick="playPause()">Play / Pause</button>
+          <button class="secondary" onclick="stepFrame(-1/24)">◀ Frame</button>
+          <button class="secondary" onclick="stepFrame(1/24)">Frame ▶</button>
+          <button class="warning" id="measureBtn" onclick="toggleMeasure()">Start Measuring</button>
+          <button class="secondary" onclick="clearLines()">Clear Lines</button>
+        </div>
+
+        <div class="angle-display" id="angleDisplay">Angle: — °</div>
+        <p style="text-align:center;" id="targetAngle">Target: ≈ 90–120° (typical free-throw elbow angle)</p>
+
+        <div class="quiz-box card" style="margin-top:1.5rem;">
+          <h3>Quick Check (after measuring)</h3>
+          <p>What kind of angle did you just measure?</p>
+          <label><input type="radio" name="q1" value="acute"> Acute (&lt; 90°)</label>
+          <label><input type="radio" name="q1" value="right"> Right (exactly 90°)</label>
+          <label><input type="radio" name="q1" value="obtuse"> Obtuse (90°–180°)</label>
+          <label><input type="radio" name="q1" value="straight"> Straight (180°)</label>
+          <br>
+          <button onclick="checkQuiz()" style="margin-top:0.75rem;">Check Answer</button>
+          <p id="quizFeedback" style="margin-top:0.5rem;font-weight:600;"></p>
+        </div>
+      </section>
+
+      <!-- Progress -->
+      <section id="tab-progress" class="card hidden">
+        <h2>My Progress</h2>
+        <p>Lessons completed: <strong id="lessonsDone">0</strong> / <span id="lessonsTotal">8</span></p>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="label">Pre-Test Score</div>
+            <div class="value" id="progPreScore">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Post-Test Score</div>
+            <div class="value" id="progPostScore">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Improvement</div>
+            <div class="value" id="progGain">—</div>
+          </div>
+        </div>
+
+        <h3>Badges</h3>
+        <div class="badges">
+          <span class="badge" id="badge1">First Measurement</span>
+          <span class="badge" id="badge2">Quiz Master</span>
+          <span class="badge" id="badge3">Angle Expert</span>
+        </div>
+        <p class="note" style="margin-top:1rem;">Badges turn green when you earn them. Keep practicing!</p>
+      </section>
+
+      <!-- Tests -->
+      <section id="tab-tests" class="card hidden">
+        <!-- Overview -->
+        <div id="testOverview">
+          <h2>Pre-Test &amp; Post-Test</h2>
+          <p class="note">Short auto-scored tests used in the action research study to measure improvement. Scores are saved automatically to the teacher dashboard.</p>
+          <div class="test-cards">
+            <div class="test-summary-card">
+              <h3>Pre-Test</h3>
+              <p class="note" style="margin-top:0;">Take this before starting the sports video lessons.</p>
+              <div class="score-line" id="preTestStatusText">Not taken yet</div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+                <button id="btnStartPre" onclick="openTest('pre', false)">Start Pre-Test</button>
+                <button class="secondary hidden" id="btnReviewPre" onclick="openTest('pre', true)">Review Answers</button>
+              </div>
+            </div>
+            <div class="test-summary-card">
+              <h3>Post-Test</h3>
+              <p class="note" style="margin-top:0;" id="postTestHint">Recommended after completing the lessons.</p>
+              <div class="score-line" id="postTestStatusText">Not taken yet</div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+                <button class="success" id="btnStartPost" onclick="openTest('post', false)">Start Post-Test</button>
+                <button class="secondary hidden" id="btnReviewPost" onclick="openTest('post', true)">Review Answers</button>
+              </div>
+            </div>
+          </div>
+          <div class="test-result-banner hidden" id="improvementBanner" style="margin-top:1.25rem;"></div>
+        </div>
+
+        <!-- Active Test Form / Review -->
+        <div id="testRunner" class="hidden">
+          <div class="test-header-row">
+            <div>
+              <h2 id="activeTestTitle" style="margin-bottom:0.15rem;">Pre-Test</h2>
+              <p class="note" id="activeTestSubtitle" style="margin-top:0;">Answer all questions and click Submit.</p>
+            </div>
+            <button class="secondary" onclick="closeTestRunner()">← Back to Tests</button>
+          </div>
+
+          <div class="test-result-banner hidden" id="activeTestResultBanner"></div>
+          <div id="testQuestionsContainer"></div>
+
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+            <button id="btnSubmitTest" onclick="submitActiveTest()">Submit Test</button>
+            <button class="warning hidden" id="btnRetakeTest" onclick="retakeActiveTest()">Retake Test</button>
+            <button class="secondary" onclick="closeTestRunner()">Back to Overview</button>
+          </div>
+          <p class="login-error hidden" id="testError" style="margin-top:0.6rem;"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- TEACHER VIEW -->
+    <div id="teacherView" class="hidden">
+      <div class="nav-tabs">
+        <button data-tab="dashboard" class="active" onclick="showTeacherTab('dashboard')">Dashboard</button>
+        <button data-tab="upload" onclick="showTeacherTab('upload')">Upload Video</button>
+        <button data-tab="groups" onclick="showTeacherTab('groups')">Compare Groups</button>
+      </div>
+
+      <section id="t-dashboard" class="card">
+        <h2>Teacher Dashboard</h2>
+        <p class="note" style="margin-bottom:0.75rem;">Live student results merged with sample research data. Students who log in and complete tests appear here automatically.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Roll No.</th>
+                <th>Group</th>
+                <th>Pre-Test</th>
+                <th>Post-Test</th>
+                <th>Gain</th>
+                <th>Lessons Done</th>
+                <th>Last Activity</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem;">
+          <button onclick="exportCSV()">Export Scores (CSV)</button>
+          <button class="secondary" onclick="resetDemoData()">Reset Local Demo Data</button>
+        </div>
+      </section>
+
+      <section id="t-upload" class="card hidden">
+        <h2>Upload Your Own Video</h2>
+        <p>Teachers and students can upload clips (in the full app these go to cloud storage).</p>
+        <input type="file" accept="video/*" id="uploadInput" style="margin-top:0.75rem;" />
+        <p class="note">Supported: MP4, WebM. Keep clips under 30 seconds for best results.</p>
+        <button style="margin-top:0.75rem;" onclick="alert('Upload simulated! In the real app the video would appear in the library after processing.')">Upload</button>
+      </section>
+
+      <section id="t-groups" class="card hidden">
+        <h2>Compare Groups (Action Research)</h2>
+        <p>Group A used sports videos. Group B used traditional textbook diagrams.</p>
+        <div class="table-scroll" style="margin-top:0.75rem;">
+          <table>
+            <thead>
+              <tr><th>Group</th><th>Students (with both tests)</th><th>Avg Pre-Test</th><th>Avg Post-Test</th><th>Improvement</th></tr>
+            </thead>
+            <tbody id="groupCompareBody"></tbody>
+          </table>
+        </div>
+        <p class="note">Averages update automatically as students finish both their Pre-Test and Post-Test.</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // ========== DATA ==========
+    const lessons = [
+      {
+        title: "Basketball – Free Throw Shot",
+        src: "https://assets.mixkit.co/videos/2278/2278-720.mp4",
+        target: "≈ 90–120° (elbow angle at release)",
+        quizAnswer: "obtuse"
+      },
+      {
+        title: "Football – Kick",
+        src: "https://assets.mixkit.co/videos/2267/2267-720.mp4",
+        target: "≈ 30–60° (leg angle just before contact)",
+        quizAnswer: "acute"
+      },
+      {
+        title: "F1 – Car Taking a Corner",
+        src: "https://videos.pexels.com/video-files/36062879/15293954_1920_1080_30fps.mp4",
+        target: "≈ 45–80° (turn angle along the racing corner)",
+        quizAnswer: "acute"
+      },
+      {
+        title: "Surfing – Close-Up Side View",
+        src: "https://videos.pexels.com/video-files/4927241/4927241-uhd_2732_1440_30fps.mp4",
+        target: "≈ 95–130° (body/knee stance lean angle on the wave)",
+        quizAnswer: "obtuse"
+      },
+      {
+        title: "Tennis – Serve",
+        src: "https://videos.pexels.com/video-files/4902773/4902773-hd_1920_1080_25fps.mp4",
+        target: "≈ 100–135° (elbow angle during the serve toss)",
+        quizAnswer: "obtuse"
+      },
+      {
+        title: "Badminton – Match Rally",
+        src: "https://videos.pexels.com/video-files/8053647/8053647-uhd_2560_1440_25fps.mp4",
+        target: "≈ 40–75° (racket swing elevation angle)",
+        quizAnswer: "acute"
+      },
+      {
+        title: "Cricket – Bowling & Batting",
+        src: "https://videos.pexels.com/video-files/40610842/17350410_2560_1440_25fps.mp4",
+        target: "≈ 170–180° (straight bowling arm angle at release)",
+        quizAnswer: "straight"
+      },
+      {
+        title: "Shot Put – Throw",
+        src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a2/EVD-bala-008.ogv/EVD-bala-008.ogv.240p.vp9.webm",
+        target: "≈ 38–42° (optimal launch angle from the shoulder)",
+        quizAnswer: "acute"
+      }
+    ];
+
+    // Pre-Test & Post-Test question bank (easy to edit or expand)
+    const questions = [
+      {
+        question: "What is an acute angle?",
+        options: ["Less than 90°", "90°", "More than 90°"],
+        answer: 0
+      },
+      {
+        question: "What is a right angle?",
+        options: ["45°", "90°", "180°"],
+        answer: 1
+      },
+      {
+        question: "What is an obtuse angle?",
+        options: ["Less than 90°", "Between 90° and 180°", "Exactly 180°"],
+        answer: 1
+      },
+      {
+        question: "How many degrees are in a straight angle?",
+        options: ["90°", "180°", "360°"],
+        answer: 1
+      },
+      {
+        question: "A basketball player's elbow bends to 105° at release. What type of angle is this?",
+        options: ["Acute", "Right", "Obtuse"],
+        answer: 2
+      },
+      {
+        question: "A football player's leg swings to 45° before kicking. What type of angle is this?",
+        options: ["Acute", "Right", "Obtuse"],
+        answer: 0
+      },
+      {
+        question: "When measuring an angle using points A → V → B, what is point V called?",
+        options: ["Vertex", "Radius", "Base"],
+        answer: 0
+      },
+      {
+        question: "Two angles that add up to 90° are called:",
+        options: ["Straight angles", "Complementary angles", "Reflex angles"],
+        answer: 1
+      },
+      {
+        question: "An angle measuring 210° is called a:",
+        options: ["Obtuse angle", "Straight angle", "Reflex angle"],
+        answer: 2
+      },
+      {
+        question: "How many degrees make a full turn (complete circle)?",
+        options: ["180°", "270°", "360°"],
+        answer: 2
+      }
+    ];
+
+    const STORAGE_STUDENTS_KEY = 'angleSports_students_v1';
+    const STORAGE_CURRENT_KEY = 'angleSports_currentRoll_v1';
+
+    const defaultSampleStudents = [
+      {
+        roll: '7A-01',
+        name: 'Aisha K.',
+        group: 'A',
+        preTest: { score: 5, total: 10, answers: [], takenAt: 'Sample' },
+        postTest: { score: 9, total: 10, answers: [], takenAt: 'Sample' },
+        completedLessons: [0, 1],
+        badges: { first: true, quiz: true, expert: true },
+        lastActivity: 'Today',
+        isSample: true
+      },
+      {
+        roll: '7A-02',
+        name: 'Rahul M.',
+        group: 'A',
+        preTest: { score: 6, total: 10, answers: [], takenAt: 'Sample' },
+        postTest: { score: 8, total: 10, answers: [], takenAt: 'Sample' },
+        completedLessons: [0, 1],
+        badges: { first: true, quiz: true, expert: true },
+        lastActivity: 'Yesterday',
+        isSample: true
+      },
+      {
+        roll: '7B-01',
+        name: 'Priya S.',
+        group: 'B',
+        preTest: { score: 4, total: 10, answers: [], takenAt: 'Sample' },
+        postTest: { score: 7, total: 10, answers: [], takenAt: 'Sample' },
+        completedLessons: [0, 1],
+        badges: { first: true, quiz: true, expert: true },
+        lastActivity: 'Today',
+        isSample: true
+      },
+      {
+        roll: '7B-02',
+        name: 'Omar T.',
+        group: 'B',
+        preTest: { score: 7, total: 10, answers: [], takenAt: 'Sample' },
+        postTest: null,
+        completedLessons: [0],
+        badges: { first: true, quiz: true, expert: false },
+        lastActivity: '2 days ago',
+        isSample: true
+      }
+    ];
+
+    // ========== STATE ==========
+    let currentRole = 'student';
+    let students = loadStudents();
+    let currentRoll = localStorage.getItem(STORAGE_CURRENT_KEY) || null;
+    if (currentRoll && !students[currentRoll]) currentRoll = null;
+
+    let currentLesson = 0;
+    let measuring = false;
+    let points = [];
+    let activeTestType = null; // 'pre' or 'post'
+
+    function loadStudents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_STUDENTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (err) {
+        // Fallback to seed data
+      }
+      const map = {};
+      defaultSampleStudents.forEach(s => { map[s.roll] = JSON.parse(JSON.stringify(s)); });
+      return map;
+    }
+
+    function saveStudents() {
+      try {
+        localStorage.setItem(STORAGE_STUDENTS_KEY, JSON.stringify(students));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function getCurrentStudent() {
+      return currentRoll ? students[currentRoll] : null;
+    }
+
+    function formatNow() {
+      return new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+
+    function touchActivity(student) {
+      student.lastActivity = 'Today (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ')';
+      student.isSample = false;
+      saveStudents();
+    }
+
+    // ========== ROLE & TABS ==========
+    function setRole(role) {
+      currentRole = role;
+      document.getElementById('btnStudent').classList.toggle('active', role === 'student');
+      document.getElementById('btnTeacher').classList.toggle('active', role === 'teacher');
+
+      if (role === 'student') {
+        document.getElementById('teacherView').classList.add('hidden');
+        renderStudentView();
+      } else {
+        document.getElementById('studentLoginView').classList.add('hidden');
+        document.getElementById('studentView').classList.add('hidden');
+        document.getElementById('teacherView').classList.remove('hidden');
+        renderTeacherDashboard();
+        renderGroupComparison();
+      }
+    }
+
+    function renderStudentView() {
+      const student = getCurrentStudent();
+      const pill = document.getElementById('studentHeaderPill');
+      if (!student) {
+        document.getElementById('studentLoginView').classList.remove('hidden');
+        document.getElementById('studentView').classList.add('hidden');
+        pill.classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('studentLoginView').classList.add('hidden');
+      document.getElementById('studentView').classList.remove('hidden');
+      pill.classList.remove('hidden');
+      document.getElementById('studentHeaderName').textContent = student.name + ' (' + student.roll + ')';
+      document.getElementById('welcomeText').textContent = 'Welcome, ' + student.name + '!';
+      document.getElementById('welcomeMeta').textContent = 'ID: ' + student.roll + ' • Group ' + student.group;
+
+      updateProgressUI();
+      updateTestOverview();
+    }
+
+    function showStudentTab(name) {
+      ['library', 'lesson', 'progress', 'tests'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('#studentView .nav-tabs button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      if (name === 'lesson') {
+        const video = document.getElementById('video');
+        if (!video.getAttribute('src')) {
+          startLesson(currentLesson);
+        } else {
+          setTimeout(resizeCanvas, 50);
+        }
+      }
+      if (name === 'progress') updateProgressUI();
+      if (name === 'tests') {
+        closeTestRunner();
+        updateTestOverview();
+      }
+    }
+
+    function showTeacherTab(name) {
+      ['dashboard', 'upload', 'groups'].forEach(t => {
+        document.getElementById('t-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('#teacherView .nav-tabs button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      if (name === 'dashboard') renderTeacherDashboard();
+      if (name === 'groups') renderGroupComparison();
+    }
+
+    // ========== STUDENT LOGIN / LOGOUT ==========
+    function handleStudentLogin(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('loginName').value.trim();
+      const rollInput = document.getElementById('loginRoll').value.trim().toUpperCase();
+      const groupInput = document.getElementById('loginGroup').value;
+      const errEl = document.getElementById('loginError');
+
+      if (!nameInput || !rollInput) {
+        errEl.textContent = 'Please enter both your name and roll number.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      loginStudent(nameInput, rollInput, groupInput);
+    }
+
+    function quickStudentLogin(name, roll, group) {
+      document.getElementById('loginName').value = name;
+      document.getElementById('loginRoll').value = roll;
+      document.getElementById('loginGroup').value = group;
+      loginStudent(name, roll, group);
+    }
+
+    function loginStudent(name, roll, group) {
+      if (!students[roll]) {
+        students[roll] = {
+          roll: roll,
+          name: name,
+          group: group,
+          preTest: null,
+          postTest: null,
+          completedLessons: [],
+          badges: { first: false, quiz: false, expert: false },
+          lastActivity: 'Just signed in',
+          isSample: false
+        };
+      } else {
+        // Keep saved progress, update name/group if user re-enters them
+        students[roll].name = name;
+        students[roll].group = group;
+      }
+      currentRoll = roll;
+      localStorage.setItem(STORAGE_CURRENT_KEY, roll);
+      saveStudents();
+      renderStudentView();
+      showStudentTab('library');
+    }
+
+    function logoutStudent() {
+      const video = document.getElementById('video');
+      video.pause();
+      currentRoll = null;
+      localStorage.removeItem(STORAGE_CURRENT_KEY);
+      document.getElementById('studentLoginForm').reset();
+      document.getElementById('loginError').classList.add('hidden');
+      if (currentRole === 'student') {
+        renderStudentView();
+      } else {
+        document.getElementById('studentHeaderPill').classList.add('hidden');
+      }
+    }
+
+    // ========== LESSON ==========
+    function startLesson(index) {
+      currentLesson = index;
+      const lesson = lessons[index];
+      document.getElementById('lessonTitle').textContent = lesson.title;
+      document.getElementById('targetAngle').textContent = 'Target: ' + lesson.target;
+      const video = document.getElementById('video');
+      video.src = lesson.src;
+      video.load();
+      clearLines();
+
+      // Reset quick check quiz state for the new lesson
+      document.querySelectorAll('input[name="q1"]').forEach(r => { r.checked = false; });
+      const feedback = document.getElementById('quizFeedback');
+      feedback.textContent = '';
+
+      if (measuring) toggleMeasure();
+      showStudentTab('lesson');
+      video.onloadedmetadata = () => {
+        resizeCanvas();
+      };
+    }
+
+    // ========== VIDEO CONTROLS ==========
+    function playPause() {
+      const v = document.getElementById('video');
+      if (v.paused) v.play(); else v.pause();
+    }
+
+    function stepFrame(delta) {
+      const v = document.getElementById('video');
+      v.pause();
+      v.currentTime = Math.max(0, Math.min(v.duration || 10, v.currentTime + delta));
+    }
+
+    // ========== ANGLE MEASUREMENT ==========
+    const canvas = document.getElementById('overlay');
+    const ctx = canvas.getContext('2d');
+    const video = document.getElementById('video');
+
+    function resizeCanvas() {
+      if (!video.clientWidth || !video.clientHeight) return;
+      canvas.width = video.clientWidth;
+      canvas.height = video.clientHeight;
+      draw();
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function toggleMeasure() {
+      measuring = !measuring;
+      canvas.classList.toggle('active', measuring);
+      const btn = document.getElementById('measureBtn');
+      btn.textContent = measuring ? 'Stop Measuring' : 'Start Measuring';
+      btn.classList.toggle('warning', !measuring);
+      btn.classList.toggle('success', measuring);
+      if (!measuring) clearLines();
+      draw();
+    }
+
+    canvas.addEventListener('click', (e) => {
+      if (!measuring) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      points.push({ x, y });
+      if (points.length > 3) points = points.slice(-3);
+      draw();
+      if (points.length === 3) {
+        const angle = calculateAngle(points[0], points[1], points[2]);
+        document.getElementById('angleDisplay').textContent = 'Angle: ' + angle.toFixed(1) + '°';
+        const student = getCurrentStudent();
+        if (student && !student.badges.first) {
+          student.badges.first = true;
+          touchActivity(student);
+          updateProgressUI();
+        }
+      }
+    });
+
+    function clearLines() {
+      points = [];
+      document.getElementById('angleDisplay').textContent = 'Angle: — °';
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (points.length === 0) return;
+
+      if (points.length >= 2) {
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        ctx.lineTo(points[1].x, points[1].y);
+        if (points.length === 3) ctx.lineTo(points[2].x, points[2].y);
+        ctx.stroke();
+      }
+
+      if (points.length === 3) {
+        const a1 = Math.atan2(points[0].y - points[1].y, points[0].x - points[1].x);
+        const a2 = Math.atan2(points[2].y - points[1].y, points[2].x - points[1].x);
+        let start = a1;
+        let end = a2;
+        let diff = end - start;
+        while (diff < -Math.PI) diff += 2 * Math.PI;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(points[1].x, points[1].y, 24, start, start + diff, diff < 0);
+        ctx.stroke();
+      }
+
+      points.forEach((p, i) => {
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 12px sans-serif';
+        const label = i === 1 ? 'V' : (i === 0 ? 'A' : 'B');
+        ctx.fillText(label, p.x + 8, p.y - 8);
+      });
+    }
+
+    function calculateAngle(A, B, C) {
+      const AB = { x: A.x - B.x, y: A.y - B.y };
+      const CB = { x: C.x - B.x, y: C.y - B.y };
+      const magAB = Math.hypot(AB.x, AB.y);
+      const magCB = Math.hypot(CB.x, CB.y);
+      if (magAB === 0 || magCB === 0) return 0;
+      const cosAngle = Math.max(-1, Math.min(1, (AB.x * CB.x + AB.y * CB.y) / (magAB * magCB)));
+      return Math.acos(cosAngle) * (180 / Math.PI);
+    }
+
+    // ========== QUICK CHECK QUIZ & PROGRESS ==========
+    function checkQuiz() {
+      const student = getCurrentStudent();
+      const selected = document.querySelector('input[name="q1"]:checked');
+      const feedback = document.getElementById('quizFeedback');
+      if (!selected) {
+        feedback.textContent = 'Please choose an answer.';
+        feedback.style.color = '#d97706';
+        return;
+      }
+      const correct = lessons[currentLesson].quizAnswer;
+      if (selected.value === correct) {
+        feedback.textContent = 'Correct! Well done.';
+        feedback.style.color = '#16a34a';
+        if (student) {
+          student.badges.quiz = true;
+          if (!student.completedLessons.includes(currentLesson)) {
+            student.completedLessons.push(currentLesson);
+          }
+          if (student.completedLessons.length >= lessons.length) {
+            student.badges.expert = true;
+          }
+          touchActivity(student);
+          updateProgressUI();
+        }
+      } else {
+        feedback.textContent = 'Not quite. Look at the number of degrees you measured and try again.';
+        feedback.style.color = '#dc2626';
+      }
+    }
+
+    function updateProgressUI() {
+      const student = getCurrentStudent();
+      const total = lessons.length;
+      document.getElementById('lessonsTotal').textContent = total;
+      if (!student) return;
+
+      const doneCount = student.completedLessons.length;
+      document.getElementById('lessonsDone').textContent = doneCount;
+      document.getElementById('progressFill').style.width = ((doneCount / total) * 100) + '%';
+
+      document.getElementById('badge1').classList.toggle('earned', !!student.badges.first);
+      document.getElementById('badge2').classList.toggle('earned', !!student.badges.quiz);
+      document.getElementById('badge3').classList.toggle('earned', !!student.badges.expert);
+
+      lessons.forEach((_, idx) => {
+        const badgeEl = document.getElementById('lessonStatus' + idx);
+        if (badgeEl) badgeEl.classList.toggle('hidden', !student.completedLessons.includes(idx));
+      });
+
+      const pre = student.preTest;
+      const post = student.postTest;
+      document.getElementById('progPreScore').textContent = pre ? pre.score + '/' + pre.total : '—';
+      document.getElementById('progPostScore').textContent = post ? post.score + '/' + post.total : '—';
+      if (pre && post) {
+        const diff = post.score - pre.score;
+        const el = document.getElementById('progGain');
+        el.textContent = (diff >= 0 ? '+' : '') + diff;
+        el.style.color = diff >= 0 ? 'var(--success)' : 'var(--danger)';
+      } else {
+        const el = document.getElementById('progGain');
+        el.textContent = '—';
+        el.style.color = 'var(--text)';
+      }
+    }
+
+    // ========== PRE / POST TESTS ==========
+    function updateTestOverview() {
+      const student = getCurrentStudent();
+      if (!student) return;
+
+      const pre = student.preTest;
+      const post = student.postTest;
+
+      document.getElementById('preTestStatusText').textContent = pre
+        ? 'Completed: ' + pre.score + ' / ' + pre.total + ' (' + Math.round((pre.score / pre.total) * 100) + '%)'
+        : 'Not taken yet';
+      document.getElementById('btnStartPre').textContent = pre ? 'Retake Pre-Test' : 'Start Pre-Test';
+      document.getElementById('btnReviewPre').classList.toggle('hidden', !(pre && pre.answers && pre.answers.length));
+
+      document.getElementById('postTestStatusText').textContent = post
+        ? 'Completed: ' + post.score + ' / ' + post.total + ' (' + Math.round((post.score / post.total) * 100) + '%)'
+        : 'Not taken yet';
+      document.getElementById('btnStartPost').textContent = post ? 'Retake Post-Test' : 'Start Post-Test';
+      document.getElementById('btnReviewPost').classList.toggle('hidden', !(post && post.answers && post.answers.length));
+
+      const hint = document.getElementById('postTestHint');
+      if (student.completedLessons.length >= lessons.length) {
+        hint.textContent = 'Great job finishing the lessons! Ready for the Post-Test.';
+      } else {
+        hint.textContent = 'Recommended after completing the lessons (' + student.completedLessons.length + '/' + lessons.length + ' done).';
+      }
+
+      const banner = document.getElementById('improvementBanner');
+      if (pre && post) {
+        const diff = post.score - pre.score;
+        banner.classList.remove('hidden');
+        banner.innerHTML = '<strong>Your Improvement:</strong> Pre-Test <strong>' + pre.score + '/' + pre.total +
+          '</strong> → Post-Test <strong>' + post.score + '/' + post.total + '</strong> (' +
+          (diff >= 0 ? '<span class="gain-pos">+' + diff + '</span>' : '<span class="gain-neg">' + diff + '</span>') + ' marks).';
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function openTest(type, reviewMode) {
+      activeTestType = type;
+      const student = getCurrentStudent();
+      const record = student ? (type === 'pre' ? student.preTest : student.postTest) : null;
+      const isReview = reviewMode && record && record.answers && record.answers.length === questions.length;
+
+      document.getElementById('testOverview').classList.add('hidden');
+      document.getElementById('testRunner').classList.remove('hidden');
+      document.getElementById('testError').classList.add('hidden');
+
+      const label = type === 'pre' ? 'Pre-Test' : 'Post-Test';
+      document.getElementById('activeTestTitle').textContent = label + (isReview ? ' – Review' : '');
+      document.getElementById('activeTestSubtitle').textContent = isReview
+        ? 'Showing your saved answers and the correct answers.'
+        : 'Answer all ' + questions.length + ' questions and click Submit.';
+
+      renderTestQuestions(isReview ? record.answers : null);
+
+      const banner = document.getElementById('activeTestResultBanner');
+      if (isReview) {
+        const pct = Math.round((record.score / record.total) * 100);
+        banner.classList.remove('hidden');
+        banner.innerHTML = '<strong>' + label + ' Score:</strong> ' + record.score + ' / ' + record.total + ' (' + pct + '%)';
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      document.getElementById('btnSubmitTest').classList.toggle('hidden', isReview);
+      document.getElementById('btnRetakeTest').classList.toggle('hidden', !isReview);
+    }
+
+    function renderTestQuestions(savedAnswers) {
+      const container = document.getElementById('testQuestionsContainer');
+      container.innerHTML = '';
+      const isReview = Array.isArray(savedAnswers);
+
+      questions.forEach((q, qIdx) => {
+        const box = document.createElement('div');
+        box.className = 'test-question';
+        if (isReview) {
+          box.classList.add(savedAnswers[qIdx] === q.answer ? 'correct' : 'wrong');
+        }
+
+        const qTitle = document.createElement('p');
+        qTitle.className = 'q-text';
+        qTitle.textContent = (qIdx + 1) + '. ' + q.question;
+        box.appendChild(qTitle);
+
+        q.options.forEach((optText, oIdx) => {
+          const optLabel = document.createElement('label');
+          optLabel.className = 'test-option';
+
+          if (isReview) {
+            if (oIdx === q.answer) optLabel.classList.add('is-correct');
+            else if (savedAnswers[qIdx] === oIdx && oIdx !== q.answer) optLabel.classList.add('is-wrong');
+          }
+
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'tq_' + qIdx;
+          input.value = String(oIdx);
+          if (isReview) {
+            input.checked = savedAnswers[qIdx] === oIdx;
+            input.disabled = true;
+          }
+
+          const span = document.createElement('span');
+          span.textContent = optText;
+          if (isReview && oIdx === q.answer) {
+            span.textContent += ' (Correct answer)';
+          } else if (isReview && savedAnswers[qIdx] === oIdx && oIdx !== q.answer) {
+            span.textContent += ' (Your answer)';
+          }
+
+          optLabel.appendChild(input);
+          optLabel.appendChild(span);
+          box.appendChild(optLabel);
+        });
+
+        container.appendChild(box);
+      });
+    }
+
+    function submitActiveTest() {
+      const student = getCurrentStudent();
+      if (!student || !activeTestType) return;
+
+      const selectedAnswers = [];
+      let firstUnanswered = -1;
+      for (let i = 0; i < questions.length; i++) {
+        const chosen = document.querySelector('input[name="tq_' + i + '"]:checked');
+        if (!chosen) {
+          if (firstUnanswered === -1) firstUnanswered = i;
+          selectedAnswers.push(null);
+        } else {
+          selectedAnswers.push(Number(chosen.value));
+        }
+      }
+
+      const errEl = document.getElementById('testError');
+      if (firstUnanswered !== -1) {
+        errEl.textContent = 'Please answer Question ' + (firstUnanswered + 1) + ' before submitting.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      let score = 0;
+      questions.forEach((q, i) => {
+        if (selectedAnswers[i] === q.answer) score++;
+      });
+
+      const result = {
+        score: score,
+        total: questions.length,
+        answers: selectedAnswers,
+        takenAt: formatNow()
+      };
+
+      if (activeTestType === 'pre') {
+        student.preTest = result;
+      } else {
+        student.postTest = result;
+      }
+      touchActivity(student);
+      updateProgressUI();
+      updateTestOverview();
+      openTest(activeTestType, true);
+    }
+
+    function retakeActiveTest() {
+      if (activeTestType) openTest(activeTestType, false);
+    }
+
+    function closeTestRunner() {
+      activeTestType = null;
+      document.getElementById('testRunner').classList.add('hidden');
+      document.getElementById('testOverview').classList.remove('hidden');
+      updateTestOverview();
+    }
+
+    // ========== TEACHER DASHBOARD & GROUPS ==========
+    function getStudentList() {
+      return Object.values(students).sort((a, b) => a.roll.localeCompare(b.roll));
+    }
+
+    function renderTeacherDashboard() {
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = '';
+
+      getStudentList().forEach(s => {
+        const tr = document.createElement('tr');
+
+        const tdName = document.createElement('td');
+        tdName.textContent = s.name;
+        const tag = document.createElement('span');
+        tag.className = 'tag' + (s.isSample ? '' : ' live');
+        tag.textContent = s.isSample ? 'sample' : 'live';
+        tdName.appendChild(tag);
+
+        const tdRoll = document.createElement('td');
+        tdRoll.textContent = s.roll;
+
+        const tdGroup = document.createElement('td');
+        tdGroup.textContent = 'Group ' + s.group;
+
+        const tdPre = document.createElement('td');
+        tdPre.textContent = s.preTest ? s.preTest.score + '/' + s.preTest.total : '—';
+
+        const tdPost = document.createElement('td');
+        tdPost.textContent = s.postTest ? s.postTest.score + '/' + s.postTest.total : '—';
+
+        const tdGain = document.createElement('td');
+        if (s.preTest && s.postTest) {
+          const diff = s.postTest.score - s.preTest.score;
+          tdGain.textContent = (diff >= 0 ? '+' : '') + diff;
+          tdGain.className = diff >= 0 ? 'gain-pos' : 'gain-neg';
+        } else {
+          tdGain.textContent = '—';
+        }
+
+        const tdLessons = document.createElement('td');
+        tdLessons.textContent = s.completedLessons.length + '/' + lessons.length;
+
+        const tdLast = document.createElement('td');
+        tdLast.textContent = s.lastActivity || '—';
+
+        tr.append(tdName, tdRoll, tdGroup, tdPre, tdPost, tdGain, tdLessons, tdLast);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderGroupComparison() {
+      const tbody = document.getElementById('groupCompareBody');
+      tbody.innerHTML = '';
+      const groups = [
+        { code: 'A', label: 'Sports Video (A)' },
+        { code: 'B', label: 'Textbook (B)' }
+      ];
+
+      groups.forEach(g => {
+        const list = getStudentList().filter(s => s.group === g.code && s.preTest && s.postTest);
+        const tr = document.createElement('tr');
+        const avgPre = list.length ? (list.reduce((sum, s) => sum + s.preTest.score, 0) / list.length) : null;
+        const avgPost = list.length ? (list.reduce((sum, s) => sum + s.postTest.score, 0) / list.length) : null;
+        const gain = (avgPre !== null && avgPost !== null) ? (avgPost - avgPre) : null;
+
+        const cells = [
+          g.label,
+          String(list.length),
+          avgPre !== null ? avgPre.toFixed(1) : '—',
+          avgPost !== null ? avgPost.toFixed(1) : '—',
+          gain !== null ? ((gain >= 0 ? '+' : '') + gain.toFixed(1)) : '—'
+        ];
+        cells.forEach((txt, idx) => {
+          const td = document.createElement('td');
+          td.textContent = txt;
+          if (idx === 4 && gain !== null) td.className = gain >= 0 ? 'gain-pos' : 'gain-neg';
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportCSV() {
+      const headers = ['Student', 'Roll No', 'Group', 'Pre-Test', 'Post-Test', 'Gain', 'Lessons Done', 'Last Activity'];
+      const rows = getStudentList().map(s => {
+        const pre = s.preTest ? s.preTest.score + '/' + s.preTest.total : '';
+        const post = s.postTest ? s.postTest.score + '/' + s.postTest.total : '';
+        const gain = (s.preTest && s.postTest) ? (s.postTest.score - s.preTest.score) : '';
+        return [
+          '"' + s.name.replace(/"/g, '""') + '"',
+          '"' + s.roll.replace(/"/g, '""') + '"',
+          '"Group ' + s.group + '"',
+          pre,
+          post,
+          gain,
+          s.completedLessons.length + '/' + lessons.length,
+          '"' + (s.lastActivity || '').replace(/"/g, '""') + '"'
+        ].join(',');
+      });
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'angle-sports-scores.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetDemoData() {
+      if (!confirm('Reset all student logins and test scores back to the initial sample data?')) return;
+      localStorage.removeItem(STORAGE_STUDENTS_KEY);
+      localStorage.removeItem(STORAGE_CURRENT_KEY);
+      currentRoll = null;
+      students = loadStudents();
+      renderTeacherDashboard();
+      renderGroupComparison();
+      document.getElementById('studentHeaderPill').classList.add('hidden');
+    }
+
+    // ========== INIT ==========
+    setRole('student');
+  </script>
+</body>
+</html>
